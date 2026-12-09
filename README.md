@@ -20,10 +20,13 @@ On Windows, `Launch Northstar in Brave.ps1` opens Brave with the extension in a 
 - Browser-style tabs, navigation controls, favorites bar, and an address/search field.
 - Search with Brave Search, DuckDuckGo, or Google. Search and direct HTTP(S) links open in a new tab.
 - A live clock and date, plus customizable wallpaper colors, 12/24-hour time, and optional seconds.
+- A 25-minute focus timer with start, pause, resume, reset, and completion notice. It survives a page reload and has a keyboard shortcut.
 - Add and remove top-site shortcuts.
 - A quick note stored only in the current browser's local storage.
 - Customization panel for visibility of dashboard cards and the favorites bar. Preferences stay in local storage.
 - Responsive layout for desktop, tablet, and mobile.
+
+The updated visual system uses Apple's restrained spacing, large editorial type, subtle surfaces, and rounded blue calls to action as inspiration while keeping the Northstar name and graphics original.
 
 ## Limits of the recreation
 
