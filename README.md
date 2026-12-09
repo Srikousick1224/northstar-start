@@ -2,9 +2,16 @@
 
 An unofficial, Brave-inspired new-tab dashboard concept built after inspecting the Brave desktop installation with REA. This is a responsive website and interaction prototype, not a browser engine or a Brave product.
 
-## Run locally
+## Use it in Brave
 
-Open `index.html` in a browser, or serve this folder with any static file server. No build step or dependencies are required.
+The repository root is also a small Chromium-compatible new-tab extension, which Brave supports.
+
+1. In Brave, open `brave://extensions`.
+2. Turn on **Developer mode**.
+3. Choose **Load unpacked** and select this project folder.
+4. Open a new tab to see Northstar Start. To remove it later, use **Remove** on the extension card.
+
+No build step or dependencies are required. To preview the website without installing the extension, open `index.html` or serve this folder with any static file server.
 
 ## What it does
 
@@ -18,7 +25,7 @@ Open `index.html` in a browser, or serve this folder with any static file server
 
 ## Limits of the recreation
 
-The address bar opens sites in a separate tab. This website cannot embed Brave's Chromium engine, use browser extensions, synchronize Brave profiles, or report real Shields activity. Protection counts, focus time, and story cards are labeled as illustrative/sample content. Do not enter credentials into this prototype.
+The page's address bar opens sites in a separate tab. It cannot embed Brave's Chromium engine, synchronize Brave profiles, or report real Shields activity. Protection counts, focus time, and story cards are illustrative sample content. Do not enter credentials into this prototype.
 
 ## Reference and method
 
