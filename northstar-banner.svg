@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Northstar Start — a calmer place to begin</title>
+  <desc id="desc">A clean light banner with a Northstar compass mark, a search field, a live clock, shortcuts, and a focus timer.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFF"/>
+      <stop offset=".58" stop-color="#F4F5F8"/>
+      <stop offset="1" stop-color="#EEF5F4"/>
+    </linearGradient>
+    <radialGradient id="blueGlow" cx="0" cy="0" r="1" gradientTransform="matrix(230 175 -210 276 1045 80)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9EC8FF" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#DCEAFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mintGlow" cx="0" cy="0" r="1" gradientTransform="matrix(178 135 -155 205 1120 365)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B6E8DA" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#DDF4EC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="star" x1="36" y1="36" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#42A5FF"/>
+      <stop offset="1" stop-color="#0066CC"/>
+    </linearGradient>
+    <filter id="shadow" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10" result="blur"/>
+      <feOffset dy="10"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".09"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="420" rx="28" fill="url(#bg)"/>
+  <rect width="1200" height="420" rx="28" fill="url(#blueGlow)"/>
+  <rect width="1200" height="420" rx="28" fill="url(#mintGlow)"/>
+  <circle cx="1090" cy="82" r="2" fill="#6B9FE5" opacity=".55"/>
+  <circle cx="1136" cy="133" r="1.5" fill="#6B9FE5" opacity=".5"/>
+  <circle cx="1009" cy="115" r="1.5" fill="#6B9FE5" opacity=".45"/>
+  <g transform="translate(78 76)">
+    <circle cx="30" cy="30" r="29" fill="#fff" stroke="#E4EAF3"/>
+    <path d="m30 10 5.6 14.4L50 30l-14.4 5.6L30 50l-5.6-14.4L10 30l14.4-5.6L30 10Z" fill="url(#star)"/>
+    <circle cx="30" cy="30" r="3.4" fill="#fff"/>
+  </g>
+  <text x="151" y="116" fill="#1D1D1F" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" letter-spacing=".4">NORTHSTAR <tspan fill="#6E6E73" font-size="11" letter-spacing="2.5">START</tspan></text>
+  <text x="80" y="218" fill="#17181C" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="66" font-weight="700" letter-spacing="-3.6">A calmer place</text>
+  <text x="80" y="286" fill="#17181C" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="66" font-weight="700" letter-spacing="-3.6">to begin.</text>
+  <text x="84" y="333" fill="#62666F" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17">Search, shortcuts, and a little space to focus.</text>
+  <g filter="url(#shadow)">
+    <rect x="670" y="57" width="456" height="300" rx="24" fill="#FFFFFF" fill-opacity=".92" stroke="#FFFFFF"/>
+  </g>
+  <rect x="670" y="57" width="456" height="38" rx="24" fill="#1D1D1F"/>
+  <path d="M670 77h456v18H670z" fill="#1D1D1F"/>
+  <circle cx="694" cy="76" r="4" fill="#F77B73"/>
+  <circle cx="708" cy="76" r="4" fill="#F6C65B"/>
+  <circle cx="722" cy="76" r="4" fill="#5FC68A"/>
+  <rect x="757" y="68" width="171" height="16" rx="8" fill="#3A3A3C"/>
+  <text x="898" y="190" text-anchor="middle" fill="#1D1D1F" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="48" font-weight="700" letter-spacing="-2">09:41</text>
+  <text x="898" y="215" text-anchor="middle" fill="#777A83" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12">A fresh start, every day</text>
+  <rect x="754" y="231" width="288" height="40" rx="20" fill="#F5F7FA" stroke="#E5E8EE"/>
+  <circle cx="777" cy="251" r="11" fill="#0877E8"/>
+  <text x="777" y="255" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="10" font-weight="700">N</text>
+  <text x="800" y="255" fill="#858991" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12">Search the web</text>
+  <rect x="974" y="236" width="61" height="30" rx="15" fill="#0877E8"/>
+  <text x="1004" y="255" text-anchor="middle" fill="#fff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="650">Search</text>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9" font-weight="600" fill="#474A52">
+    <rect x="727" y="288" width="74" height="34" rx="11" fill="#F3F5F8"/><text x="764" y="309" text-anchor="middle">Brave Search</text>
+    <rect x="810" y="288" width="65" height="34" rx="11" fill="#F3F5F8"/><text x="842" y="309" text-anchor="middle">YouTube</text>
+    <rect x="884" y="288" width="58" height="34" rx="11" fill="#F3F5F8"/><text x="913" y="309" text-anchor="middle">GitHub</text>
+  </g>
+  <rect x="952" y="288" width="122" height="34" rx="11" fill="#EAF3FF"/>
+  <circle cx="968" cy="305" r="5" fill="#0877E8"/>
+  <text x="1016" y="309" text-anchor="middle" fill="#295B91" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9" font-weight="650">25 MIN FOCUS</text>
+</svg>
