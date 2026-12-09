@@ -13,7 +13,8 @@ const defaults = {
     { name: "Notion", url: "https://notion.so", icon: "N", tone: "gray" },
     { name: "Figma", url: "https://figma.com", icon: "F", tone: "violet" }
   ],
-  note: ""
+  note: "",
+  focus: { duration: 1500, remaining: 1500, endsAt: 0, running: false }
 };
 const engineInfo = {
   brave: { label: "Brave Search", glyph: "b", url: "https://search.brave.com/search?q=" },
@@ -24,6 +25,7 @@ let state = loadState();
 let tabs = [{ id: 1, title: "New tab", active: true }];
 let nextTabId = 2;
 let toastTimer;
+let focusTicker;
 
 function loadState() {
   try {
@@ -32,6 +34,7 @@ function loadState() {
     return {
       ...structuredClone(defaults), ...saved,
       visibility: { ...defaults.visibility, ...(saved.visibility || {}) },
+      focus: { ...defaults.focus, ...(saved.focus || {}) },
       shortcuts: Array.isArray(saved.shortcuts) ? saved.shortcuts : structuredClone(defaults.shortcuts)
     };
   } catch {
@@ -64,7 +67,7 @@ function renderTabs() {
     button.setAttribute("role", "tab");
     button.setAttribute("aria-selected", String(tab.active));
     button.tabIndex = tab.active ? 0 : -1;
-    const favicon = document.createElement("span"); favicon.className = "tab-favicon"; favicon.textContent = "n";
+    const favicon = document.createElement("span"); favicon.className = "tab-favicon"; favicon.innerHTML = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 24.7 15.3 37 20l-12.3 4.7L20 37l-4.7-12.3L3 20l12.3-4.7L20 3Z"/></svg>';
     const title = document.createElement("span"); title.className = "tab-title"; title.textContent = tab.title;
     const close = document.createElement("button"); close.className = "tab-close"; close.type = "button"; close.textContent = "×"; close.setAttribute("aria-label", `Close ${tab.title}`);
     close.addEventListener("click", (event) => { event.stopPropagation(); closeTab(tab.id); });
@@ -193,6 +196,8 @@ function init() {
   document.querySelector("#showSeconds").checked = state.seconds;
   document.querySelector("#quickNote").value = state.note;
   updateNoteCount();
+  renderFocusTimer();
+  if (state.focus.running) startFocusTicker();
   setInterval(updateClock, 1000);
 
   document.querySelector("#searchForm").addEventListener("submit", (event) => { event.preventDefault(); runSearch(document.querySelector("#searchInput").value); });
@@ -223,7 +228,7 @@ function init() {
   }));
   document.querySelector("#clockFormat").addEventListener("change", (event) => { state.twentyFourHour = event.target.checked; persist(); updateClock(); });
   document.querySelector("#showSeconds").addEventListener("change", (event) => { state.seconds = event.target.checked; persist(); updateClock(); });
-  document.querySelector("#resetSettings").addEventListener("click", () => { state = structuredClone(defaults); persist(); init(); showToast("Settings reset"); });
+  document.querySelector("#resetSettings").addEventListener("click", () => { state = structuredClone(defaults); persist(); location.reload(); });
   document.querySelector("#shortcutForm").addEventListener("submit", (event) => {
     event.preventDefault();
     const name = document.querySelector("#shortcutName").value.trim();
@@ -238,10 +243,14 @@ function init() {
   ["#addBookmark", "#editSites", "#newsPrefs"].forEach((selector) => document.querySelector(selector).addEventListener("click", () => selector === "#newsPrefs" ? showToast("Sample stories are static in this concept") : openShortcutDialog()));
   document.querySelector("#saveNote").addEventListener("click", () => { persist(); document.querySelector("#saveNote").textContent = "Saved"; showToast("Note saved on this device"); });
   document.querySelector("#quickNote").addEventListener("input", (event) => { state.note = event.target.value.slice(0, 180); event.target.value = state.note; persist(); updateNoteCount(); });
+  document.querySelector("#focusTimerToggle").addEventListener("click", toggleFocusTimer);
+  document.querySelector("#focusTimerReset").addEventListener("click", resetFocusTimer);
   document.querySelectorAll(".card-menu").forEach((button) => button.addEventListener("click", () => showToast("Card options are in Customize")));
   document.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); document.querySelector("#searchInput").focus(); }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "l") { event.preventDefault(); document.querySelector("#addressInput").focus(); document.querySelector("#addressInput").select(); }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "t") { event.preventDefault(); createTab(); }
+    if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "f") { event.preventDefault(); toggleFocusTimer(); }
     if (event.key === "Escape" && document.querySelector("#customizePanel").classList.contains("is-open")) closeCustomize();
   });
 }
@@ -251,5 +260,75 @@ function setScene(scene) {
   document.querySelectorAll(".wallpaper-choice").forEach((button) => button.classList.toggle("is-selected", button.dataset.scene === scene));
 }
 function updateNoteCount() { document.querySelector("#noteCount").textContent = `${state.note.length} / 180`; }
+function focusRemainingSeconds() {
+  return state.focus.running && state.focus.endsAt
+    ? Math.max(0, Math.ceil((state.focus.endsAt - Date.now()) / 1000))
+    : Math.max(0, state.focus.remaining);
+}
+function renderFocusTimer() {
+  const remaining = focusRemainingSeconds();
+  const minutes = String(Math.floor(remaining / 60)).padStart(2, "0");
+  const seconds = String(remaining % 60).padStart(2, "0");
+  document.querySelector("#focusTimerClock").textContent = `${minutes}:${seconds}`;
+  const button = document.querySelector("#focusTimerToggle");
+  button.innerHTML = state.focus.running ? 'Pause session <span aria-hidden="true">Ⅱ</span>' : remaining === 0 ? 'Start again <span aria-hidden="true">↗</span>' : remaining === state.focus.duration ? 'Start focus <span aria-hidden="true">↗</span>' : 'Resume focus <span aria-hidden="true">↗</span>';
+  document.querySelector("#focusTimerStatus").textContent = state.focus.running
+    ? "Stay with one thing. You’re doing fine."
+    : remaining === 0
+      ? "Session complete. Take a short break."
+      : remaining === state.focus.duration
+        ? "One task. A little breathing room."
+        : "Paused, ready when you are.";
+}
+function focusTick() {
+  state.focus.remaining = focusRemainingSeconds();
+  if (state.focus.remaining === 0) {
+    state.focus.running = false;
+    state.focus.endsAt = 0;
+    clearInterval(focusTicker);
+    persist();
+    renderFocusTimer();
+    showToast("Focus session complete. Take a break.");
+    return;
+  }
+  renderFocusTimer();
+}
+function startFocusTicker() {
+  clearInterval(focusTicker);
+  if (!state.focus.running) return;
+  if (focusRemainingSeconds() === 0) {
+    state.focus.running = false;
+    state.focus.remaining = 0;
+    state.focus.endsAt = 0;
+    persist();
+    renderFocusTimer();
+    return;
+  }
+  focusTicker = setInterval(focusTick, 1000);
+  renderFocusTimer();
+}
+function toggleFocusTimer() {
+  if (state.focus.running) {
+    state.focus.remaining = focusRemainingSeconds();
+    state.focus.running = false;
+    state.focus.endsAt = 0;
+    clearInterval(focusTicker);
+  } else {
+    if (state.focus.remaining <= 0) state.focus.remaining = state.focus.duration;
+    state.focus.running = true;
+    state.focus.endsAt = Date.now() + state.focus.remaining * 1000;
+    startFocusTicker();
+  }
+  persist();
+  renderFocusTimer();
+}
+function resetFocusTimer() {
+  clearInterval(focusTicker);
+  state.focus.running = false;
+  state.focus.remaining = state.focus.duration;
+  state.focus.endsAt = 0;
+  persist();
+  renderFocusTimer();
+}
 init();
 
