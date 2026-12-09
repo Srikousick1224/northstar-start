@@ -186,6 +186,7 @@ function openShortcutDialog(shortcut = null, index = null) {
   document.querySelector("#shortcutName").focus();
 }
 function init() {
+  document.body.classList.toggle("extension-mode", location.protocol === "chrome-extension:");
   document.body.dataset.scene = state.scene;
   renderTabs(); renderShortcuts(); updateClock(); setEngine(state.engine); applyVisibility();
   document.querySelector("#clockFormat").checked = state.twentyFourHour;
