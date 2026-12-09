@@ -1,4 +1,6 @@
 body.extension-mode .chrome{display:none}
 body.extension-mode .dashboard{width:min(1050px,calc(100% - 64px));padding-top:min(11vh,110px)}
+body .scene{z-index:0;pointer-events:none}
+.site-tile__meta{display:flex;flex-direction:column;min-width:0}
 @media(max-width:620px){body.extension-mode .dashboard{width:calc(100% - 34px);padding-top:6vh}}
 
