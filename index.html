@@ -8,6 +8,7 @@
     <title>New tab — Northstar</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="extension.css" />
+    <link rel="stylesheet" href="apple.css" />
     <script src="app.js" defer></script>
   </head>
   <body data-scene="coast">
@@ -81,7 +82,7 @@
 
       <main class="dashboard" id="dashboard">
         <div class="dashboard-topline">
-          <div class="brand-chip"><span class="brand-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.2c0 4.5-2.9 7.9-7 9.4-4.1-1.5-7-4.9-7-9.4V6l7-2.5Z"/><path d="m8.8 12 2.1 2.1 4.3-4.5"/></svg></span><span>Northstar <em>start</em></span></div>
+          <div class="brand-chip"><span class="brand-symbol"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 24.7 15.3 37 20l-12.3 4.7L20 37l-4.7-12.3L3 20l12.3-4.7L20 3Z"/><circle cx="20" cy="20" r="2.1"/></svg></span><span>Northstar <em>start</em></span></div>
           <div class="topline-actions">
             <button class="quiet-button" id="privacyDetails"><span class="privacy-pulse"></span><span>Privacy preview</span></button>
             <span class="topline-divider"></span>
@@ -98,7 +99,7 @@
           <form class="search-box" id="searchForm" role="search">
             <button class="search-engine" type="button" id="searchEngine" aria-label="Choose search engine" title="Choose search engine"><span class="engine-glyph">b</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>
             <input type="search" id="searchInput" placeholder="Search the web" autocomplete="off" aria-label="Search the web" />
-            <span class="search-hint" aria-hidden="true">Press <kbd>↵</kbd></span>
+            <button class="search-submit" type="submit">Search <span aria-hidden="true">↗</span></button>
           </form>
           <div class="engine-menu" id="engineMenu" hidden>
             <button data-engine="brave"><span class="engine-glyph">b</span> Brave Search <span class="engine-check">✓</span></button>
@@ -122,9 +123,9 @@
             <div class="privacy-bottom"><span class="metric-caption">DEMO STATS · NOT LIVE</span><span class="metric-chart" aria-label="Illustrative sample chart"><i style="--bar:36%"></i><i style="--bar:51%"></i><i style="--bar:42%"></i><i style="--bar:71%"></i><i style="--bar:58%"></i><i style="--bar:88%"></i><i style="--bar:65%"></i><i style="--bar:100%"></i><i style="--bar:74%"></i><i style="--bar:90%"></i><i style="--bar:60%"></i><i style="--bar:82%"></i></span></div>
           </article>
           <article class="glance-card focus-card" id="focusCard">
-            <div class="card-head"><span class="card-icon card-icon--focus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 10v2.5l1.8 1"/></svg></span><span class="card-tag">SAMPLE WEEK</span></div>
-            <p class="focus-number">6.4 <span>hrs</span></p><p class="focus-copy">of focused browsing</p>
-            <div class="focus-footer"><span>↑ 12% from last week</span><span class="focus-sparkline"><svg viewBox="0 0 92 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 21 12 17 22 19 33 10 44 13 54 7 65 12 76 4 92 7"/></svg></span></div>
+            <div class="card-head"><span class="card-icon card-icon--focus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 10v2.5l1.8 1"/></svg></span><span class="card-tag">FOCUS SESSION</span></div>
+            <p class="focus-number focus-timer" id="focusTimerClock">25:00</p><p class="focus-copy" id="focusTimerStatus">One task. A little breathing room.</p>
+            <div class="focus-footer"><button class="focus-action" id="focusTimerToggle">Start focus <span aria-hidden="true">↗</span></button><button class="focus-reset" id="focusTimerReset">Reset</button><span class="focus-duration">25 MIN</span></div>
           </article>
           <article class="glance-card notes-card" id="notesCard">
             <div class="card-head"><span class="card-icon card-icon--notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h12v15H6zM9 9h6M9 12.5h6M9 16h3"/></svg></span><span class="card-tag">QUICK NOTE</span><button class="note-save" id="saveNote">Saved</button></div>
