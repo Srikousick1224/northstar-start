@@ -6,10 +6,8 @@
     <meta name="theme-color" content="#111318" />
     <meta name="description" content="An unofficial, Brave-inspired new tab dashboard built from a desktop app inspection." />
     <title>New tab — Northstar</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="extension.css" />
     <script src="app.js" defer></script>
   </head>
   <body data-scene="coast">
@@ -85,7 +83,7 @@
         <div class="dashboard-topline">
           <div class="brand-chip"><span class="brand-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.2c0 4.5-2.9 7.9-7 9.4-4.1-1.5-7-4.9-7-9.4V6l7-2.5Z"/><path d="m8.8 12 2.1 2.1 4.3-4.5"/></svg></span><span>Northstar <em>start</em></span></div>
           <div class="topline-actions">
-            <button class="quiet-button" id="privacyDetails"><span class="privacy-pulse"></span><span>Shields are up</span></button>
+            <button class="quiet-button" id="privacyDetails"><span class="privacy-pulse"></span><span>Privacy preview</span></button>
             <span class="topline-divider"></span>
             <button class="icon-pill" id="themeToggle" aria-label="Change appearance" title="Change appearance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15Z" /></svg></button>
           </div>
@@ -99,7 +97,7 @@
           </div>
           <form class="search-box" id="searchForm" role="search">
             <button class="search-engine" type="button" id="searchEngine" aria-label="Choose search engine" title="Choose search engine"><span class="engine-glyph">b</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>
-            <input type="search" id="searchInput" placeholder="Search the web privately" autocomplete="off" aria-label="Search the web" />
+            <input type="search" id="searchInput" placeholder="Search the web" autocomplete="off" aria-label="Search the web" />
             <span class="search-hint" aria-hidden="true">Press <kbd>↵</kbd></span>
           </form>
           <div class="engine-menu" id="engineMenu" hidden>
@@ -121,7 +119,7 @@
           <article class="glance-card privacy-card" id="privacyCard">
             <div class="card-head"><span class="card-icon card-icon--shield"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.2c0 4.5-2.9 7.9-7 9.4-4.1-1.5-7-4.9-7-9.4V6l7-2.5Z"/><path d="m8.8 12 2.1 2.1 4.3-4.5"/></svg></span><span class="card-menu-wrap"><button class="card-menu" aria-label="Privacy card options">•••</button></span></div>
             <div class="privacy-metrics"><div><strong id="blockedCount">1,284</strong><span>trackers & ads blocked</span></div><div class="metric-divider"></div><div><strong id="savedTime">18<span> min</span></strong><span>time saved this week</span></div></div>
-            <div class="privacy-bottom"><span class="metric-caption">PROTECTED THIS MONTH</span><span class="metric-chart" aria-label="Protection activity chart"><i style="--bar:36%"></i><i style="--bar:51%"></i><i style="--bar:42%"></i><i style="--bar:71%"></i><i style="--bar:58%"></i><i style="--bar:88%"></i><i style="--bar:65%"></i><i style="--bar:100%"></i><i style="--bar:74%"></i><i style="--bar:90%"></i><i style="--bar:60%"></i><i style="--bar:82%"></i></span></div>
+            <div class="privacy-bottom"><span class="metric-caption">DEMO STATS · NOT LIVE</span><span class="metric-chart" aria-label="Illustrative sample chart"><i style="--bar:36%"></i><i style="--bar:51%"></i><i style="--bar:42%"></i><i style="--bar:71%"></i><i style="--bar:58%"></i><i style="--bar:88%"></i><i style="--bar:65%"></i><i style="--bar:100%"></i><i style="--bar:74%"></i><i style="--bar:90%"></i><i style="--bar:60%"></i><i style="--bar:82%"></i></span></div>
           </article>
           <article class="glance-card focus-card" id="focusCard">
             <div class="card-head"><span class="card-icon card-icon--focus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 10v2.5l1.8 1"/></svg></span><span class="card-tag">YOUR WEEK</span></div>
