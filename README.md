@@ -13,6 +13,8 @@ The repository root is also a small Chromium-compatible new-tab extension, which
 
 No build step or dependencies are required. To preview the website without installing the extension, open `index.html` or serve this folder with any static file server.
 
+On Windows, `Launch Northstar in Brave.ps1` opens Brave with the extension in a separate profile stored in `.northstar-brave-profile`. It leaves your regular Brave profile and its settings untouched.
+
 ## What it does
 
 - Browser-style tabs, navigation controls, favorites bar, and an address/search field.
