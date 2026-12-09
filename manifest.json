@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Northstar Start",
+  "version": "1.0.0",
+  "description": "An unofficial Brave-inspired new-tab dashboard with shortcuts, search, and local notes.",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  }
+}
+
