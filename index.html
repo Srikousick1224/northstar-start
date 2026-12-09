@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111318" />
+    <meta name="description" content="An unofficial, Brave-inspired new tab dashboard built from a desktop app inspection." />
+    <title>New tab — Northstar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body data-scene="coast">
+    <div class="scene" aria-hidden="true">
+      <div class="scene__glow scene__glow--one"></div>
+      <div class="scene__glow scene__glow--two"></div>
+      <div class="scene__horizon"></div>
+      <div class="scene__ridge scene__ridge--back"></div>
+      <div class="scene__ridge scene__ridge--front"></div>
+      <div class="scene__grain"></div>
+    </div>
+
+    <div class="browser-frame">
+      <header class="chrome" aria-label="Browser window preview">
+        <div class="tab-row">
+          <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="tabs" id="tabs" role="tablist" aria-label="Open tabs"></div>
+          <button class="chrome-icon new-tab" id="newTab" aria-label="New tab" title="New tab (Ctrl+T)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
+          <button class="chrome-icon window-menu" aria-label="Window menu" title="Window menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+          </button>
+        </div>
+        <div class="toolbar-row">
+          <div class="nav-controls">
+            <button class="chrome-icon" id="backButton" aria-label="Go back" title="Go back">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" /></svg>
+            </button>
+            <button class="chrome-icon" id="forwardButton" aria-label="Go forward" title="Go forward">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7" /></svg>
+            </button>
+            <button class="chrome-icon" id="reloadButton" aria-label="Reload page" title="Reload">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.8-3L3.5 11M3.5 6v5h5M4 13a8 8 0 0 0 14.8 3l1.7-3M20.5 18v-5h-5" /></svg>
+            </button>
+          </div>
+          <form class="address-bar" id="addressForm" autocomplete="off">
+            <span class="address-shield" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.2c0 4.5-2.9 7.9-7 9.4-4.1-1.5-7-4.9-7-9.4V6l7-2.5Z"/><path d="m8.8 12 2.1 2.1 4.3-4.5"/></svg>
+            </span>
+            <input id="addressInput" type="text" aria-label="Address and search bar" placeholder="Search with Brave or enter a URL" spellcheck="false" />
+            <span class="address-shortcut" aria-hidden="true">Ctrl&nbsp;L</span>
+          </form>
+          <div class="toolbar-actions">
+            <button class="chrome-icon bookmark-button" id="bookmarkButton" aria-label="Bookmark this page" title="Bookmark this page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11v16l-5.5-3.8-5.5 3.8v-16Z" /></svg>
+            </button>
+            <button class="shield-status" id="shieldButton" aria-label="Privacy protection status" title="Privacy protection is on">
+              <span class="shield-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.2c0 4.5-2.9 7.9-7 9.4-4.1-1.5-7-4.9-7-9.4V6l7-2.5Z"/><path d="m8.8 12 2.1 2.1 4.3-4.5"/></svg></span>
+              <span class="shield-count" id="shieldCount">12</span>
+            </button>
+            <button class="chrome-icon profile-button" id="profileButton" aria-label="Profile menu" title="Profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0" /></svg>
+            </button>
+            <button class="chrome-icon customize-trigger" id="customizeButton" aria-label="Customize dashboard" title="Customize dashboard">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M9 7v0M15 17v0"/><circle cx="9" cy="7" r="2.3"/><circle cx="15" cy="17" r="2.3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="bookmarks-row" id="bookmarksRow">
+          <span class="bookmarks-label">FAVORITES</span>
+          <a class="bookmark-link" href="https://search.brave.com" target="_blank" rel="noreferrer"><span class="bookmark-favicon favicon--red">b</span> Brave Search</a>
+          <a class="bookmark-link" href="https://www.youtube.com" target="_blank" rel="noreferrer"><span class="bookmark-favicon favicon--youtube">▶</span> YouTube</a>
+          <a class="bookmark-link" href="https://github.com" target="_blank" rel="noreferrer"><span class="bookmark-favicon favicon--github">⌘</span> GitHub</a>
+          <a class="bookmark-link" href="https://www.reddit.com" target="_blank" rel="noreferrer"><span class="bookmark-favicon favicon--orange">r</span> Reddit</a>
+          <button class="bookmark-link bookmark-add" id="addBookmark" title="Add a favorite"><span class="plus-small">+</span> Add favorite</button>
+          <span class="bookmarks-spacer"></span>
+          <button class="bookmark-overflow" aria-label="More favorites">•••</button>
+        </div>
+      </header>
+
+      <main class="dashboard" id="dashboard">
+        <div class="dashboard-topline">
+          <div class="brand-chip"><span class="brand-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.2c0 4.5-2.9 7.9-7 9.4-4.1-1.5-7-4.9-7-9.4V6l7-2.5Z"/><path d="m8.8 12 2.1 2.1 4.3-4.5"/></svg></span><span>Northstar <em>start</em></span></div>
+          <div class="topline-actions">
+            <button class="quiet-button" id="privacyDetails"><span class="privacy-pulse"></span><span>Shields are up</span></button>
+            <span class="topline-divider"></span>
+            <button class="icon-pill" id="themeToggle" aria-label="Change appearance" title="Change appearance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15Z" /></svg></button>
+          </div>
+        </div>
+
+        <section class="hero" aria-label="Search and time">
+          <div class="hero-copy">
+            <p class="eyebrow" id="greeting">A calmer corner of the internet</p>
+            <h1><span id="clock">09:41</span><span class="clock-period" id="period">AM</span></h1>
+            <p class="date-line" id="dateLine">Tuesday, December 9</p>
+          </div>
+          <form class="search-box" id="searchForm" role="search">
+            <button class="search-engine" type="button" id="searchEngine" aria-label="Choose search engine" title="Choose search engine"><span class="engine-glyph">b</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>
+            <input type="search" id="searchInput" placeholder="Search the web privately" autocomplete="off" aria-label="Search the web" />
+            <span class="search-hint" aria-hidden="true">Press <kbd>↵</kbd></span>
+          </form>
+          <div class="engine-menu" id="engineMenu" hidden>
+            <button data-engine="brave"><span class="engine-glyph">b</span> Brave Search <span class="engine-check">✓</span></button>
+            <button data-engine="duck"><span class="engine-glyph engine-glyph--duck">d</span> DuckDuckGo <span class="engine-check">✓</span></button>
+            <button data-engine="google"><span class="engine-glyph engine-glyph--google">G</span> Google <span class="engine-check">✓</span></button>
+          </div>
+        </section>
+
+        <section class="sites-section" aria-labelledby="sitesTitle">
+          <div class="section-heading">
+            <div><span class="section-kicker">YOUR WEB</span><h2 id="sitesTitle">Top sites</h2></div>
+            <button class="text-button" id="editSites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l4.5-1 10.8-10.8a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z"/></svg> Edit shortcuts</button>
+          </div>
+          <div class="site-grid" id="siteGrid"></div>
+        </section>
+
+        <section class="glance-grid" id="glanceGrid" aria-label="At a glance">
+          <article class="glance-card privacy-card" id="privacyCard">
+            <div class="card-head"><span class="card-icon card-icon--shield"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.2c0 4.5-2.9 7.9-7 9.4-4.1-1.5-7-4.9-7-9.4V6l7-2.5Z"/><path d="m8.8 12 2.1 2.1 4.3-4.5"/></svg></span><span class="card-menu-wrap"><button class="card-menu" aria-label="Privacy card options">•••</button></span></div>
+            <div class="privacy-metrics"><div><strong id="blockedCount">1,284</strong><span>trackers & ads blocked</span></div><div class="metric-divider"></div><div><strong id="savedTime">18<span> min</span></strong><span>time saved this week</span></div></div>
+            <div class="privacy-bottom"><span class="metric-caption">PROTECTED THIS MONTH</span><span class="metric-chart" aria-label="Protection activity chart"><i style="--bar:36%"></i><i style="--bar:51%"></i><i style="--bar:42%"></i><i style="--bar:71%"></i><i style="--bar:58%"></i><i style="--bar:88%"></i><i style="--bar:65%"></i><i style="--bar:100%"></i><i style="--bar:74%"></i><i style="--bar:90%"></i><i style="--bar:60%"></i><i style="--bar:82%"></i></span></div>
+          </article>
+          <article class="glance-card focus-card" id="focusCard">
+            <div class="card-head"><span class="card-icon card-icon--focus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 10v2.5l1.8 1"/></svg></span><span class="card-tag">YOUR WEEK</span></div>
+            <p class="focus-number">6.4 <span>hrs</span></p><p class="focus-copy">of focused browsing</p>
+            <div class="focus-footer"><span>↑ 12% from last week</span><span class="focus-sparkline"><svg viewBox="0 0 92 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 21 12 17 22 19 33 10 44 13 54 7 65 12 76 4 92 7"/></svg></span></div>
+          </article>
+          <article class="glance-card notes-card" id="notesCard">
+            <div class="card-head"><span class="card-icon card-icon--notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h12v15H6zM9 9h6M9 12.5h6M9 16h3"/></svg></span><span class="card-tag">QUICK NOTE</span><button class="note-save" id="saveNote">Saved</button></div>
+            <textarea id="quickNote" rows="3" placeholder="A thought to keep close…" aria-label="Quick note"></textarea>
+            <div class="note-footer"><span>Only stored on this device</span><span class="note-count" id="noteCount">0 / 180</span></div>
+          </article>
+        </section>
+
+        <section class="news-section" id="newsSection" aria-labelledby="newsTitle">
+          <div class="section-heading news-heading"><div><span class="section-kicker">A LITTLE SIGNAL</span><h2 id="newsTitle">Stories for you</h2></div><div class="news-actions"><span class="news-source"><span class="source-dot"></span> Curated sample</span><button class="text-button" id="newsPrefs">Personalize <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M9 7v0M15 17v0"/><circle cx="9" cy="7" r="2.3"/><circle cx="15" cy="17" r="2.3"/></svg></button></div></div>
+          <div class="story-grid">
+            <a class="story-card" href="https://www.nationalgeographic.com/science" target="_blank" rel="noreferrer"><div class="story-art story-art--blue"><span class="story-art__orb"></span><span class="story-art__line"></span><span class="story-art__label">FIELD NOTES · 06</span></div><div class="story-content"><span class="story-meta">SCIENCE&nbsp; · &nbsp;6 MIN READ</span><h3>The quiet places helping scientists hear a changing planet</h3><span class="story-source-name">Field Notes <b>↗</b></span></div></a>
+            <a class="story-card" href="https://www.archdaily.com" target="_blank" rel="noreferrer"><div class="story-art story-art--sand"><span class="story-arch arch-one"></span><span class="story-arch arch-two"></span><span class="story-art__label">FORM & FUNCTION</span></div><div class="story-content"><span class="story-meta">DESIGN&nbsp; · &nbsp;4 MIN READ</span><h3>A small cabin that makes room for the landscape</h3><span class="story-source-name">Form & Function <b>↗</b></span></div></a>
+            <a class="story-card" href="https://www.theverge.com/tech" target="_blank" rel="noreferrer"><div class="story-art story-art--green"><span class="story-orbit orbit-one"></span><span class="story-orbit orbit-two"></span><span class="story-art__label">SLOW TECH · VOL. 12</span></div><div class="story-content"><span class="story-meta">TECHNOLOGY&nbsp; · &nbsp;8 MIN READ</span><h3>What if the best new technology was less distracting?</h3><span class="story-source-name">The Interface <b>↗</b></span></div></a>
+          </div>
+          <div class="news-disclaimer">Stories are illustrative sample links. Connect a news provider to personalize this feed.</div>
+        </section>
+
+        <footer class="dashboard-footer"><span>Made for a little more focus.</span><span><a href="https://brave.com" target="_blank" rel="noreferrer">Brave-inspired concept</a><i></i><button id="footerCustomize">Customize</button></span></footer>
+      </main>
+    </div>
+
+    <aside class="customize-panel" id="customizePanel" aria-labelledby="customizeTitle" aria-hidden="true">
+      <div class="panel-header"><div><span class="panel-kicker">MAKE IT YOURS</span><h2 id="customizeTitle">Customize</h2></div><button class="panel-close" id="closePanel" aria-label="Close customization panel">×</button></div>
+      <div class="panel-scroll">
+        <section class="setting-group"><div class="setting-title"><div><h3>Background</h3><p>Set the mood for a new tab.</p></div><span class="setting-caption">WALLPAPER</span></div><div class="wallpaper-options" id="wallpaperOptions"><button class="wallpaper-choice wallpaper-choice--coast is-selected" data-scene="coast" aria-label="Coastal dusk"><span></span><b>Coastal dusk</b></button><button class="wallpaper-choice wallpaper-choice--aurora" data-scene="aurora" aria-label="Aurora"><span></span><b>Aurora</b></button><button class="wallpaper-choice wallpaper-choice--dune" data-scene="dune" aria-label="Desert morning"><span></span><b>Desert morning</b></button><button class="wallpaper-choice wallpaper-choice--ink" data-scene="ink" aria-label="Ink"><span></span><b>Ink</b></button></div></section>
+        <section class="setting-group setting-group--rows"><div class="setting-title"><div><h3>Show on new tabs</h3><p>Keep only the useful things.</p></div></div><label class="toggle-row"><span><b>Top sites</b><small>Your favorite shortcuts</small></span><input type="checkbox" data-toggle="sites" checked><i></i></label><label class="toggle-row"><span><b>Privacy card</b><small>Local sample protection stats</small></span><input type="checkbox" data-toggle="privacy" checked><i></i></label><label class="toggle-row"><span><b>Focus & notes</b><small>On-device cards</small></span><input type="checkbox" data-toggle="focus" checked><i></i></label><label class="toggle-row"><span><b>Stories</b><small>Illustrative sample feed</small></span><input type="checkbox" data-toggle="news" checked><i></i></label><label class="toggle-row"><span><b>Favorites bar</b><small>Shortcuts below the toolbar</small></span><input type="checkbox" data-toggle="favorites" checked><i></i></label></section>
+        <section class="setting-group setting-group--rows"><div class="setting-title"><div><h3>Clock</h3><p>Choose how time appears.</p></div></div><label class="toggle-row"><span><b>24-hour clock</b><small>Use 16:30 instead of 4:30 PM</small></span><input type="checkbox" id="clockFormat"><i></i></label><label class="toggle-row"><span><b>Show seconds</b><small>Add a little extra precision</small></span><input type="checkbox" id="showSeconds"><i></i></label></section>
+        <section class="setting-group engine-setting"><div class="setting-title"><div><h3>Search engine</h3><p>Pick your default for this page.</p></div></div><select id="engineSelect" aria-label="Default search engine"><option value="brave">Brave Search</option><option value="duck">DuckDuckGo</option><option value="google">Google</option></select></section>
+        <p class="panel-note">This is an unofficial browser dashboard concept. Search opens your chosen provider in a new tab; cards marked “sample” are illustrative. Your choices stay in this browser.</p>
+      </div>
+      <div class="panel-footer"><button class="reset-button" id="resetSettings">Reset to default</button><span class="saved-state"><span></span> Changes saved</span></div>
+    </aside>
+    <div class="panel-scrim" id="panelScrim"></div>
+
+    <dialog class="shortcut-dialog" id="shortcutDialog">
+      <form method="dialog" id="shortcutForm">
+        <div class="dialog-kicker">QUICK ACCESS</div><h2 id="shortcutDialogTitle">Add a shortcut</h2><p>Pin a place you open all the time.</p>
+        <label>Site name<input id="shortcutName" name="name" maxlength="24" placeholder="e.g. Are.na" required /></label>
+        <label>Website URL<input id="shortcutUrl" name="url" type="text" placeholder="https://example.com" required /></label>
+        <div class="dialog-error" id="shortcutError" aria-live="polite"></div>
+        <div class="dialog-actions"><button class="dialog-cancel" value="cancel">Cancel</button><button class="dialog-submit" id="shortcutSubmit" value="default">Add shortcut <span>↗</span></button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
+
